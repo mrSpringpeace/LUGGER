@@ -1,0 +1,118 @@
+{
+ "format": "lugger",
+ "version": 1,
+ "lug": {
+  "width": 44.0,
+  "edge": 24.0,
+  "thickness": 10.0,
+  "material": {
+   "name": "4130/4140/4340 HT 180 ksi",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    1241.1,
+    1241.1,
+    1241.1
+   ],
+   "fty": [
+    1123.8,
+    1123.8,
+    1123.8
+   ],
+   "fcy": 1192.8,
+   "fsu": 744.6,
+   "stock": 0.0,
+   "span": "",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+  },
+  "end": "round",
+  "grain": "L",
+  "grain_across": "LT",
+  "bushing": 0.0,
+  "bushing_material": null,
+  "billet_area": 0.0,
+  "parting_normal": false,
+  "kt_curve": "",
+  "ktru_curve": ""
+ },
+ "clevis": {
+  "width": 44.0,
+  "edge": 24.0,
+  "thickness": 6.0,
+  "material": {
+   "name": "4130/4140/4340 HT 180 ksi",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    1241.1,
+    1241.1,
+    1241.1
+   ],
+   "fty": [
+    1123.8,
+    1123.8,
+    1123.8
+   ],
+   "fcy": 1192.8,
+   "fsu": 744.6,
+   "stock": 0.0,
+   "span": "",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+  },
+  "end": "round",
+  "grain": "L",
+  "grain_across": "LT",
+  "bushing": 0.0,
+  "bushing_material": null,
+  "billet_area": 0.0,
+  "parting_normal": false,
+  "kt_curve": "",
+  "ktru_curve": ""
+ },
+ "pin": {
+  "diameter": 20.0,
+  "material": {
+   "name": "4130/4140/4340 HT 180 ksi",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    1241.1,
+    1241.1,
+    1241.1
+   ],
+   "fty": [
+    1123.8,
+    1123.8,
+    1123.8
+   ],
+   "fcy": 1192.8,
+   "fsu": 744.6,
+   "stock": 0.0,
+   "span": "",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+  },
+  "fb": 0.0
+ },
+ "cases": [
+  {
+   "name": "Stav 1",
+   "force": 120000.0,
+   "angle": 0.0,
+   "clevis_angle": null
+  },
+  {
+   "name": "Stav 2",
+   "force": 60000.0,
+   "angle": 60.0,
+   "clevis_angle": null
+  }
+ ],
+ "gap": 0.2,
+ "title": "",
+ "ultimate": true,
+ "safety": 1.5,
+ "fitting": 1.15,
+ "required": 1.0,
+ "bearing": "lower",
+ "pin_yield": false
+}

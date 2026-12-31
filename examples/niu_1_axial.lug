@@ -1,0 +1,150 @@
+{
+ "format": "lugger",
+ "version": 1,
+ "lug": {
+  "width": 38.099999999999994,
+  "edge": 19.049999999999997,
+  "thickness": 12.7,
+  "material": {
+   "name": "7075-T6",
+   "family": "7075-T6",
+   "form": "extrusion",
+   "ftu": [
+    558.5,
+    510.2,
+    null
+   ],
+   "fty": [
+    496.4,
+    448.2,
+    null
+   ],
+   "fcy": 489.5,
+   "fsu": 289.6,
+   "stock": 15.0,
+   "span": "",
+   "source": "Niu, 9.8"
+  },
+  "end": "round",
+  "grain": "L",
+  "grain_across": "LT",
+  "bushing": 16.51,
+  "bushing_material": {
+   "name": "HT 125",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    861.8,
+    861.8,
+    861.8
+   ],
+   "fty": [
+    710.2,
+    710.2,
+    710.2
+   ],
+   "fcy": 751.5,
+   "fsu": 517.1,
+   "stock": 0.0,
+   "span": "",
+   "source": "Niu, 9.8"
+  },
+  "billet_area": 0.0,
+  "parting_normal": false,
+  "kt_curve": "",
+  "ktru_curve": ""
+ },
+ "clevis": {
+  "width": 38.099999999999994,
+  "edge": 19.049999999999997,
+  "thickness": 6.35,
+  "material": {
+   "name": "7075-T6",
+   "family": "7075-T6",
+   "form": "extrusion",
+   "ftu": [
+    558.5,
+    510.2,
+    null
+   ],
+   "fty": [
+    496.4,
+    448.2,
+    null
+   ],
+   "fcy": 489.5,
+   "fsu": 289.6,
+   "stock": 15.0,
+   "span": "",
+   "source": "Niu, 9.8"
+  },
+  "end": "round",
+  "grain": "L",
+  "grain_across": "LT",
+  "bushing": 16.51,
+  "bushing_material": {
+   "name": "HT 125",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    861.8,
+    861.8,
+    861.8
+   ],
+   "fty": [
+    710.2,
+    710.2,
+    710.2
+   ],
+   "fcy": 751.5,
+   "fsu": 517.1,
+   "stock": 0.0,
+   "span": "",
+   "source": "Niu, 9.8"
+  },
+  "billet_area": 0.0,
+  "parting_normal": false,
+  "kt_curve": "",
+  "ktru_curve": ""
+ },
+ "pin": {
+  "diameter": 12.7,
+  "material": {
+   "name": "HT 125",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    861.8,
+    861.8,
+    861.8
+   ],
+   "fty": [
+    710.2,
+    710.2,
+    710.2
+   ],
+   "fcy": 751.5,
+   "fsu": 517.1,
+   "stock": 0.0,
+   "span": "",
+   "source": "Niu, 9.8"
+  },
+  "fb": 0.0
+ },
+ "cases": [
+  {
+   "name": "Stav 1",
+   "force": 66723,
+   "angle": 0.0,
+   "clevis_angle": null
+  }
+ ],
+ "gap": 0.508,
+ "title": "",
+ "ultimate": true,
+ "safety": 1.5,
+ "fitting": 1.15,
+ "required": 1.0,
+ "bearing": "lower",
+ "pin_yield": false
+}

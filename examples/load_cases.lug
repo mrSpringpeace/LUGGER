@@ -1,0 +1,168 @@
+{
+ "format": "lugger",
+ "version": 1,
+ "lug": {
+  "width": 60.0,
+  "edge": 32.0,
+  "thickness": 20.0,
+  "material": {
+   "name": "7050-T7451",
+   "family": "7050-T74",
+   "form": "plate",
+   "ftu": [
+    510.2,
+    510.2,
+    null
+   ],
+   "fty": [
+    441.3,
+    441.3,
+    null
+   ],
+   "fcy": 427.5,
+   "fsu": 296.5,
+   "stock": 50.8,
+   "span": "38.1–50.8 mm",
+   "source": "MIL-HDBK-5J, Table 3.7.4.0(b1), A-basis"
+  },
+  "end": "round",
+  "grain": "L",
+  "grain_across": "LT",
+  "bushing": 24.0,
+  "bushing_material": {
+   "name": "4130/4140/4340 HT 125 ksi",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    861.8,
+    861.8,
+    861.8
+   ],
+   "fty": [
+    689.5,
+    689.5,
+    689.5
+   ],
+   "fcy": 751.5,
+   "fsu": 517.1,
+   "stock": 0.0,
+   "span": "",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+  },
+  "billet_area": 0.0,
+  "parting_normal": false,
+  "kt_curve": "",
+  "ktru_curve": ""
+ },
+ "clevis": {
+  "width": 60.0,
+  "edge": 32.0,
+  "thickness": 12.0,
+  "material": {
+   "name": "7075-T7351",
+   "family": "7075-T73",
+   "form": "plate",
+   "ftu": [
+    468.8,
+    475.7,
+    null
+   ],
+   "fty": [
+    393.0,
+    393.0,
+    null
+   ],
+   "fcy": 386.1,
+   "fsu": 262.0,
+   "stock": 25.4,
+   "span": "12.7–25.4 mm",
+   "source": "MIL-HDBK-5J, Table 3.7.6.0(b3), A-basis"
+  },
+  "end": "round",
+  "grain": "L",
+  "grain_across": "LT",
+  "bushing": 24.0,
+  "bushing_material": {
+   "name": "4130/4140/4340 HT 125 ksi",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    861.8,
+    861.8,
+    861.8
+   ],
+   "fty": [
+    689.5,
+    689.5,
+    689.5
+   ],
+   "fcy": 751.5,
+   "fsu": 517.1,
+   "stock": 0.0,
+   "span": "",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+  },
+  "billet_area": 0.0,
+  "parting_normal": false,
+  "kt_curve": "",
+  "ktru_curve": ""
+ },
+ "pin": {
+  "diameter": 20.0,
+  "material": {
+   "name": "4130/4140/4340 HT 180 ksi",
+   "family": "steel",
+   "form": "steel",
+   "ftu": [
+    1241.1,
+    1241.1,
+    1241.1
+   ],
+   "fty": [
+    1123.8,
+    1123.8,
+    1123.8
+   ],
+   "fcy": 1192.8,
+   "fsu": 744.6,
+   "stock": 0.0,
+   "span": "",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+  },
+  "fb": 0.0
+ },
+ "cases": [
+  {
+   "name": "Stav 1",
+   "force": 90000.0,
+   "angle": 0.0,
+   "clevis_angle": null
+  },
+  {
+   "name": "Stav 2",
+   "force": 70000.0,
+   "angle": 35.0,
+   "clevis_angle": null
+  },
+  {
+   "name": "Stav 3",
+   "force": 45000.0,
+   "angle": 90.0,
+   "clevis_angle": null
+  },
+  {
+   "name": "Stav 4",
+   "force": 60000.0,
+   "angle": -20.0,
+   "clevis_angle": 10.0
+  }
+ ],
+ "gap": 0.5,
+ "title": "",
+ "ultimate": false,
+ "safety": 1.5,
+ "fitting": 1.15,
+ "required": 1.0,
+ "bearing": "lower",
+ "pin_yield": false
+}
