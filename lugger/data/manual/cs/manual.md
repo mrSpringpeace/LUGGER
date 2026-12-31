@@ -71,7 +71,7 @@ Tlačítko *Podle druhu spoje* v části *Posouzení* ukáže tabulku a vybranou
 
 | Druh spoje | Fitting factor | Celkem při 1,5 |
 |---|---:|---:|
-| Ověřený zkouškou, průběžný nýtový nebo svarový šev | 1,00 | 1,5 |
+| Ověřený zkouškami při provozním i početním zatížení, průběžný šev | 1,00 | 1,5 |
 | Nerozebíratelný: nýty, zalisovaný čep | 1,15 | 1,725 |
 | Rozebíratelný bez vůle: lícovaný čep nebo šroub | 1,15 | 1,725 |
 | Připevnění sedačky a pásů | 1,33 | 1,995 |
@@ -83,6 +83,7 @@ Tlačítko *Podle druhu spoje* v části *Posouzení* ukáže tabulku a vybranou
 - Předpisy nerozlišují, jestli je spoj rozebíratelný. Rozhoduje vůle a pohyb.
 - Součinitele se mezi sebou nenásobí, platí nejvyšší z nich.
 - U pohyblivých spojů se součinitel podle FAR 23 vztahuje k otlačení nejměkčího materiálu v uložení. Program jím dělí všechna RF, pro oko a čep je tedy přísnější. Otlačení pouzdra na mezi pevnosti nepočítá, to ověřte zvlášť.
+- Součinitel 1,0 platí jen tehdy, když zkoušky napodobily skutečné napětí v kování i v okolní konstrukci, nebo když návrh spoje vychází z obsáhlých zkušebních dat.
 - Valivá a kloubová ložiska se posuzují podle únosnosti od výrobce.
 
 Hodnoty jsou z FAR 23.623, 23.625, 23.657 a 23.693 před změnou 23-64 a z předpisu LAA ČR UL 2 části I, § 303, ve znění 2019.
@@ -146,6 +147,16 @@ základu, pevnost dílu je potřeba doložit zkouškou. Čep silnější než ta
 
 Vlastní materiál vznikne tlačítkem *Upravit kopii* a v seznamu má hvězdičku. Zadání si ukládá celý materiál, takže ho
 pozdější změna knihovny neovlivní.
+
+U protlačovaných profilů, tyčí 2024 a ručních výkovků je za tloušťkou i největší průřez polotovaru. Program ho nekontroluje.
+Větší profil má v příručce nižší hodnoty: u 2024-T3511 nad 161 cm² klesne Fty napříč z 269 na 248 MPa. Tyč 7075-T651 platí
+do průměru 101,6 mm, čtverec do 88,9 mm, obdélník do 76 × 152 mm a při menší tloušťce do šířky 254 mm.
+
+Meze tloušťky jsou ostré. Oko tlusté 12,7 mm už patří do řádku od 12,7 mm, i když se ten předchozí liší jen o setiny.
+Stejně se hlídá i stěna pouzdra podle jeho materiálu.
+
+U zušlechtěné oceli rozhoduje rozměr při tepelném zpracování. Program zná jen hotový díl. Když se oko nebo pouzdro obrábí
+až po zušlechtění, porovnejte s mezí průměr nebo tloušťku původního polotovaru.
 
 Oko se musí vejít do zvoleného polotovaru. U vlastního hliníkového materiálu proto vyplňte i tloušťku polotovaru. Tlustší oko než rozsah materiálu program nepočítá, protože by pevnost
 i křivky byly příliš příznivé.

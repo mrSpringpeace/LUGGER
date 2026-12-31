@@ -6,6 +6,7 @@ Fcy je nejnižší z uvedených směrů. Báze A, kde ji tabulka má, jinak S. P
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 N = None
@@ -108,6 +109,12 @@ ROWS = [
         (3.001, 4, 64, 63, 60, 53, 50, 48, 52, 37), (4.001, 5, 62, 61, 58, 51, 48, 46, 49, 36),
         (5.001, 6, 61, 59, 57, 49, 46, 44, 46, 35)]),
 ]
+# Největší průřez polotovaru [in²] podle tabulky a horní meze tloušťky. Pro větší průřez příručka uvádí nižší hodnoty nebo žádné.
+AREA = {
+    "3.2.1.0(f)": lambda t: 256, "3.7.6.0(f1)": lambda t: 256, "3.7.6.0(f2)": lambda t: 256,
+    "3.2.3.0(i1)": lambda t: 36, "3.2.3.0(i2)": lambda t: 36, "3.2.3.0(j1)": lambda t: 20 if t < 1.5 else 25,
+    "3.2.3.0(j2)": lambda t: 25, "3.7.6.0(g1)": lambda t: 20, "3.7.6.0(g2)": lambda t: 25 if .25 < t < 3 else 20,
+}
 # Ocel zušlechtěná na Ftu [ksi]: Fty, Fcy, Fsu. Tabulka nemá bázi A, B ani S.
 HEAT = {125: (100, 109, 75), 140: (120, 131, 84), 150: (132, 145, 90), 160: (142, 154, 96), 180: (163, 173, 108), 200: (176, 181, 120)}
 # Do jaké tloušťky se ocel prokalí [in]; u 4340 pro kalení v oleji.
@@ -115,8 +122,8 @@ DEPTH = {"4130": .5, "4140": 1.0, "4340": 2.5}
 _G2 = "2.3.1.0(g2), no statistical or specification basis"
 # Ocel: název, největší tloušťka [in], popis tloušťky, Ftu, Fty, Fcy, Fsu, tabulka
 STEELS = [
-    ("4130 N&T", .188, "≤ 4.8 mm", 95, 75, 75, 57, "2.3.1.0(c1), S-basis"),
-    ("4130 N&T", 0, "> 4.8 mm", 90, 70, 70, 54, "2.3.1.0(c1), S-basis"),
+    ("4130 N&T", .188, "≤ 4.77 mm", 95, 75, 75, 57, "2.3.1.0(c1), S-basis"),
+    ("4130 N&T", 0, "> 4.77 mm", 90, 70, 70, 54, "2.3.1.0(c1), S-basis"),
     *((f"{alloy} HT {ftu} ksi", depth, f"≤ {depth * INCH:g} mm", ftu, *rest, _G2)
       for alloy, depth in DEPTH.items() for ftu, rest in HEAT.items() if alloy != "4130" or ftu <= 180),
     ("4340 HT 260 ksi", DEPTH["4340"], "≤ 63.5 mm", 260, 217, 235, 156, "2.3.1.0(f1), S-basis"),
@@ -127,18 +134,25 @@ def mpa(value: float | None) -> float | None:
     return None if value is None else round(value * KSI, 1)
 
 
+def down(value: float) -> float:
+    """Horní mez na setiny dolů: rozměr nad mezí patří do dalšího řádku tabulky."""
+    return math.floor(value * 100 + 1e-6) / 100
+
+
 def build() -> list[dict]:
     out = []
     for alloy, temper, form, family, table, basis, rows in ROWS:
         for t0, t1, *v in rows:
-            low, high = round(t0 * INCH, 1), round(t1 * INCH, 1)
+            low, high = round(t0 * INCH, 2), down(t1 * INCH)
             span = f"{low:g}–{high:g} mm" if t0 else f"≤ {high:g} mm"
+            if table in AREA:
+                span += f", ≤ {math.floor(AREA[table](t1) * 6.4516)} cm²"
             out.append({"name": f"{alloy}-{temper}", "span": span, "family": family, "form": form,
-                        "stock": round(t1 * INCH, 2),
+                        "stock": high,
                         "ftu": [mpa(x) for x in v[0:3]], "fty": [mpa(x) for x in v[3:6]], "fcy": mpa(v[6]), "fsu": mpa(v[7]),
                         "source": f"MIL-HDBK-5J, Table {table}, {basis}-basis"})
     for name, depth, span, ftu, fty, fcy, fsu, table in STEELS:
-        out.append({"name": name, "span": span, "family": "steel", "form": "steel", "stock": round(depth * INCH, 2),
+        out.append({"name": name, "span": span, "family": "steel", "form": "steel", "stock": down(depth * INCH),
                     "ftu": [mpa(ftu)] * 3, "fty": [mpa(fty)] * 3, "fcy": mpa(fcy), "fsu": mpa(fsu),
                     "source": f"MIL-HDBK-5J, Table {table}"})
     return out

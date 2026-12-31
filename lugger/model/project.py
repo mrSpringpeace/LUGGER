@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from .material import Material
 
 BEARING_MODES = ("lower", "axial", "transverse")
+EPS = 1e-6      # jen zaokrouhlení v počítači: hranice tabulek a křivek jsou ostré
 Note = tuple[str, dict]
 
 
@@ -72,7 +73,7 @@ def problems(project: Project) -> list[Note]:
     d = project.pin.diameter
     need(d > 0, "Průměr čepu musí být větší než nula.")
     stock = project.pin.material.stock
-    need(not stock or d <= stock + 0.05, "Čep {x:g} mm: hodnoty materiálu {m} platí nejvýš do {s:.1f} mm. Vyberte jiný materiál.",
+    need(not stock or d <= stock + EPS, "Čep {x:g} mm: hodnoty materiálu {m} platí nejvýš do {s:g} mm. Vyberte jiný materiál.",
          x=d, m=project.pin.material.name, s=stock)
     need(project.gap >= 0, "Mezera nesmí být záporná.")
     need(project.fitting >= 1, "Fitting factor musí být aspoň 1.")
@@ -84,6 +85,10 @@ def problems(project: Project) -> list[Note]:
         part = {"part": which}
         need(lug.thickness > 0, "{part}: tloušťka musí být větší než nula.", **part)
         need(lug.bushing == 0 or lug.bushing > d, "{part}: vnější průměr pouzdra musí být větší než průměr čepu.", **part)
+        if lug.bushing > d and lug.bushing_material and lug.bushing_material.stock:
+            wall, limit = (lug.bushing - d) / 2, lug.bushing_material.stock
+            need(wall <= limit + EPS, "{part}: stěna pouzdra {x:g} mm je silnější, než pro jakou platí materiál {m} (nejvýš {s:g} mm). "
+                 "Vyberte jiný materiál.", x=round(wall, 3), m=lug.bushing_material.name, s=limit, **part)
         need(lug.width > hole, "{part}: šířka musí být větší než průměr díry.", **part)
         half = lug.width / 2
         if lug.end == "round" and hole / 2 < lug.edge < half and lug.width > hole:
@@ -96,7 +101,7 @@ def problems(project: Project) -> list[Note]:
             size = lug.thickness
             if not lug.material.steel:
                 size = lug.edge + hole / 2 if lug.grain == "ST" else lug.width if lug.grain_across == "ST" else size
-            need(size <= lug.material.stock + 0.05, "{part}: rozměr {x:g} mm se nevejde do polotovaru {m} (nejvýš {s:.1f} mm). "
+            need(size <= lug.material.stock + EPS, "{part}: rozměr {x:g} mm se nevejde do polotovaru {m} (nejvýš {s:g} mm). "
                  "Vyberte materiál pro tlustší polotovar.", x=size, m=lug.material.name, s=lug.material.stock, **part)
         need(lug.material.steel or lug.grain != lug.grain_across, "{part}: směry vláken podél a napříč musí být různé.", **part)
     for case in project.cases:

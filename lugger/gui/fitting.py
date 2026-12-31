@@ -20,11 +20,11 @@ from ..i18n import tr
 SAFETY = 1.5
 # U řízení a kormidel předepisuje FAR celkový součinitel 2,0, 3,33 a 6,67; doplňkový je zaokrouhlený nahoru.
 KINDS = (
-    ("Spoj ověřený zkouškou, průběžný nýtový nebo svarový šev", 1.0, "FAR 23.625"),
+    ("Spoj ověřený zkouškami při provozním i početním zatížení, průběžný šev", 1.0, "FAR 23.625"),
     ("Nerozebíratelný spoj: nýty, zalisovaný čep", 1.15, "FAR 23.625, UL 2 § 303"),
     ("Rozebíratelný spoj bez vůle: lícovaný čep nebo šroub", 1.15, "FAR 23.625, UL 2 § 303"),
     ("Připevnění sedačky a pásů", 1.33, "FAR 23.625, UL 2 § 303"),
-    ("Spoj s vůlí, na který působí rázy nebo vibrace", 2.0, "FAR 23.623, UL 2 § 303"),
+    ("Spoj s vůlí, na který působí rázy nebo vibrace", 2.0, "UL 2 § 303"),
     ("Pohyblivý spoj v lanovém řízení", 1.34, "FAR 23.693, UL 2 § 303"),
     ("Pohyblivý spoj v řízení táhly", 2.22, "FAR 23.693, UL 2 § 303"),
     ("Závěs kormidla", 4.45, "FAR 23.657, UL 2 § 303"),
@@ -35,6 +35,9 @@ NOTES = (
     "Součinitele se mezi sebou nenásobí, platí nejvyšší z nich. Celkem je součin se součinitelem bezpečnosti 1,5.",
     "U pohyblivých spojů se součinitel vztahuje k otlačení nejměkčího materiálu v uložení. Program jím dělí všechna RF, "
     "pro oko a čep je tedy přísnější. Otlačení pouzdra na mezi pevnosti nepočítá, to ověřte zvlášť.",
+    "Součinitel 1,0 platí jen tehdy, když zkoušky napodobily skutečné napětí v kování i v okolní konstrukci, "
+    "nebo když návrh spoje vychází z obsáhlých zkušebních dat.",
+    "Číslo 2,0 pro spoj s vůlí je z UL 2. FAR 23.623 žádá dostatečný součinitel otlačení, ale jeho velikost neuvádí.",
     "Valivá a kloubová ložiska se posuzují podle únosnosti od výrobce.",
     "Hodnoty jsou z FAR 23 před změnou 23-64 a z UL 2 části I ve znění 2019. Ověřte je v předpisu, který pro vás platí.",
 )
@@ -67,6 +70,9 @@ class FittingDialog(QDialog):
                 if column in (1, 2):
                     item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 self.table.setItem(row, column, item)
+        header = self.table.horizontalHeader()       # šířka podle obsahu nepočítá s odsazením ze stylu a předpis by ořízla
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+        self.table.setColumnWidth(3, 28 + max(self.fontMetrics().horizontalAdvance(rule) for _, _, rule in KINDS))
         self.use = QPushButton(tr("Použít"), objectName="primary")
         self.use.setDefault(True)
         self.use.setEnabled(False)

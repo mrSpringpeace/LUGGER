@@ -146,7 +146,7 @@ class Form:
 
         def update(project: Project) -> None:
             material: Material | None = get(project)  # type: ignore[assignment]
-            button.setText(material.title if material else tr("Vyberte…"))
+            button.setText(material.title.replace("&", "&&") if material else tr("Vyberte…"))
             button.setToolTip(f"{material.title}\n{material.source}" if material else "")
         button.clicked.connect(lambda _=False: pick())
         self.updates.append(update)

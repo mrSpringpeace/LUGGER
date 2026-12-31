@@ -71,7 +71,7 @@ rest of the structure. The button *By the kind of joint* under *Assessment* show
 
 | Kind of joint | Fitting factor | Total at 1.5 |
 |---|---:|---:|
-| Proven by test, continuous riveted or welded seam | 1.00 | 1.5 |
+| Proven by limit and ultimate load tests, continuous joint | 1.00 | 1.5 |
 | Permanent: rivets, press-fitted pin | 1.15 | 1.725 |
 | Detachable without clearance: close-tolerance pin or bolt | 1.15 | 1.725 |
 | Attachment of a seat or harness | 1.33 | 1.995 |
@@ -83,6 +83,7 @@ rest of the structure. The button *By the kind of joint* under *Assessment* show
 - The regulations do not ask whether a joint is detachable. What counts is clearance and motion.
 - The factors are not multiplied together, the highest one applies.
 - For moving joints FAR 23 relates the factor to bearing of the softest material in the joint. The program divides every RF by it, which is stricter for the lug and the pin. It does not compute ultimate bearing of the bushing; check that separately.
+- The factor 1.0 holds only if the tests simulated the actual stresses in the fitting and in the surrounding structure, or if the design of the joint is based on comprehensive test data.
 - Rolling and spherical bearings are checked against the rating given by their maker.
 
 The values are from FAR 23.623, 23.625, 23.657 and 23.693 before amendment 23-64 and from the Czech rule UL 2 part I, § 303, 2019.
@@ -146,6 +147,17 @@ no statistical basis; the strength of the part has to be proven by test. A pin t
 
 The button *Edit a copy* creates your own material, marked with an asterisk in the list. A project stores the whole
 material, so a later change of the library does not affect it.
+
+For extrusions, 2024 bars and hand forgings the thickness is followed by the largest cross-section of the stock. The program
+does not check it. The handbook gives lower values for larger sections: above 161 cm² Fty of 2024-T3511 across the grain drops
+from 269 to 248 MPa. 7075-T651 bar holds up to a diameter of 101.6 mm, a square of 88.9 mm, a rectangle of 76 × 152 mm, or a width
+of 254 mm for thinner bar.
+
+The thickness limits are sharp. A lug 12.7 mm thick belongs to the row that starts at 12.7 mm, even though the previous one
+ends only hundredths below. The wall of a bushing is checked against its material in the same way.
+
+For heat-treated steel the size at heat treatment decides. The program knows the finished part only. When a lug or a bushing
+is machined after heat treatment, compare the limit with the diameter or thickness of the original stock.
 
 The lug has to fit into the chosen stock, so give the stock thickness of your own aluminium materials too. A lug thicker than the range of its material is not computed, because the strength
 and the curves would be too favourable.

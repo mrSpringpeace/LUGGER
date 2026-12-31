@@ -77,7 +77,8 @@ EN: dict[str, str] = {
         "Raises the load of fittings and joints, usually 1.15. Every RF is already divided by it.",
     "Podle druhu spoje…": "By the kind of joint…", "Fitting factor podle druhu spoje": "Fitting factor by the kind of joint",
     "Druh spoje": "Kind of joint", "Celkem při 1,5": "Total at 1.5", "Předpis": "Regulation",
-    "Spoj ověřený zkouškou, průběžný nýtový nebo svarový šev": "Joint proven by test, continuous riveted or welded seam",
+    "Spoj ověřený zkouškami při provozním i početním zatížení, průběžný šev":
+        "Joint proven by limit and ultimate load tests, continuous joint",
     "Nerozebíratelný spoj: nýty, zalisovaný čep": "Permanent joint: rivets, press-fitted pin",
     "Rozebíratelný spoj bez vůle: lícovaný čep nebo šroub": "Detachable joint without clearance: close-tolerance pin or bolt",
     "Připevnění sedačky a pásů": "Attachment of a seat or harness",
@@ -92,6 +93,12 @@ EN: dict[str, str] = {
     "pro oko a čep je tedy přísnější. Otlačení pouzdra na mezi pevnosti nepočítá, to ověřte zvlášť.":
         "For moving joints the factor refers to bearing of the softest material in the joint. The program divides every RF by it, "
         "which is stricter for the lug and the pin. It does not compute ultimate bearing of the bushing; check that separately.",
+    "Součinitel 1,0 platí jen tehdy, když zkoušky napodobily skutečné napětí v kování i v okolní konstrukci, "
+    "nebo když návrh spoje vychází z obsáhlých zkušebních dat.":
+        "The factor 1.0 holds only if the tests simulated the actual stresses in the fitting and in the surrounding structure, "
+        "or if the design of the joint is based on comprehensive test data.",
+    "Číslo 2,0 pro spoj s vůlí je z UL 2. FAR 23.623 žádá dostatečný součinitel otlačení, ale jeho velikost neuvádí.":
+        "The number 2.0 for a joint with clearance is from UL 2. FAR 23.623 asks for a sufficient bearing factor but gives no value.",
     "Valivá a kloubová ložiska se posuzují podle únosnosti od výrobce.":
         "Rolling and spherical bearings are checked against the rating given by their maker.",
     "Hodnoty jsou z FAR 23 před změnou 23-64 a z UL 2 části I ve znění 2019. Ověřte je v předpisu, který pro vás platí.":
@@ -156,8 +163,8 @@ EN: dict[str, str] = {
     "Výpočet pouzdra": "Bushing calculation",
     # chyby v zadání
     "Průměr čepu musí být větší než nula.": "The pin diameter must be greater than zero.",
-    "Čep {x:g} mm: hodnoty materiálu {m} platí nejvýš do {s:.1f} mm. Vyberte jiný materiál.":
-        "Pin {x:g} mm: the values of {m} hold up to {s:.1f} mm only. Choose another material.",
+    "Čep {x:g} mm: hodnoty materiálu {m} platí nejvýš do {s:g} mm. Vyberte jiný materiál.":
+        "Pin {x:g} mm: the values of {m} hold up to {s:g} mm only. Choose another material.",
     "Mezera nesmí být záporná.": "The gap must not be negative.",
     "Fitting factor musí být aspoň 1.": "The fitting factor must be at least 1.",
     "Součinitel bezpečnosti musí být aspoň 1.": "The safety factor must be at least 1.",
@@ -166,11 +173,13 @@ EN: dict[str, str] = {
     "Stav {name}: síla musí být větší než nula.": "Case {name}: the force must be greater than zero.",
     "{part}: tloušťka musí být větší než nula.": "{part}: the thickness must be greater than zero.",
     "{part}: vnější průměr pouzdra musí být větší než průměr čepu.": "{part}: the bushing must be larger than the pin.",
+    "{part}: stěna pouzdra {x:g} mm je silnější, než pro jakou platí materiál {m} (nejvýš {s:g} mm). Vyberte jiný materiál.":
+        "{part}: the bushing wall of {x:g} mm is thicker than the values of {m} allow ({s:g} mm at most). Choose another material.",
     "{part}: šířka musí být větší než průměr díry.": "{part}: the width must exceed the hole diameter.",
     "{part}: v místě díry je zaoblené oko užší než díra.": "{part}: the round lug is narrower than the hole at its centre.",
     "{part}: vzdálenost k čelu musí být větší než poloměr díry.": "{part}: the end distance must exceed the hole radius.",
-    "{part}: rozměr {x:g} mm se nevejde do polotovaru {m} (nejvýš {s:.1f} mm). Vyberte materiál pro tlustší polotovar.":
-        "{part}: the dimension {x:g} mm does not fit into the stock of {m} ({s:.1f} mm at most). Choose a thicker stock range.",
+    "{part}: rozměr {x:g} mm se nevejde do polotovaru {m} (nejvýš {s:g} mm). Vyberte materiál pro tlustší polotovar.":
+        "{part}: the dimension {x:g} mm does not fit into the stock of {m} ({s:g} mm at most). Choose a thicker stock range.",
     "{part}: materiál {m} nemá zadanou tloušťku polotovaru, podle ní se volí křivky.":
         "{part}: the stock thickness of {m} is not given; it selects the curves.",
     "{part}: směry vláken podél a napříč musí být různé.": "{part}: the grain directions along and across must differ.",

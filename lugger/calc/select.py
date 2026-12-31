@@ -14,7 +14,7 @@ from .curves import INCH
 KT_CURVES = ("1", "2", "3", "4", "5", "6")
 KTRU_CURVES = ("1", "2", "3", "4", "5", "2024_thin", "2024_thick", "steel125", "steel150", "steel180")
 SIMILAR = {"7075-T73": "7075-T6", "7050-T74": "7075-T6", "2024-T8": "2024-T6"}     # co legenda neuvádí
-_HALF, _ONE = 0.5 * INCH + 0.05, INCH + 0.05
+_HALF, _ONE = 0.5 * INCH + 1e-6, INCH + 1e-6
 
 
 @dataclass(frozen=True)

@@ -11,7 +11,7 @@ IN2 = 6.4516          # cm² na čtvereční palec
 
 
 def pick(name, form, stock):
-    return next(m for m in LIB if m.name == name and m.form == form and m.stock >= stock - 0.1)
+    return next(m for m in LIB if m.name == name and m.form == form and m.stock >= stock)
 
 
 def lug(material, **kw):
@@ -108,3 +108,38 @@ def test_steels_are_limited_by_hardening_depth():
         return [text for text, _ in problems(Project(part, part, Pin(pin, material), (LoadCase("a", 1.0),)))]
     assert found(steels["4130 HT 180 ksi"], 12.7, 12.7) == []
     assert len(found(steels["4130 HT 180 ksi"], 14, 12.7)) == 2 and len(found(steels["4130 HT 180 ksi"], 10, 16)) == 1
+
+
+def test_thickness_limits_are_sharp():
+    """12,7 mm už nepatří do řádku do 0,499 in ani ke křivce pro tenký plech."""
+    rows = [m for m in LIB if m.name == "2024-T351" and m.form == "plate"]
+    thin, thick = rows[0], rows[1]
+    assert (thin.stock, thin.span, thick.span) == (12.67, "6.35–12.67 mm", "12.7–25.4 mm")
+    pin = next(m for m in LIB if m.name == "4340 HT 180 ksi")
+
+    def count(material, thickness):
+        part = Lug(60, 30, thickness, material)
+        return len(problems(Project(part, part, Pin(20, pin), (LoadCase("a", 1.0),))))
+    assert [count(thin, t) for t in (12.67, 12.68, 12.7)] == [0, 2, 2] and count(thick, 12.7) == 0
+    assert select.ktru_curve(lug(replace(thin, stock=12.7))).curve == "2024_thin"
+    assert select.ktru_curve(lug(replace(thin, stock=12.71))).curve == "2024_thick"
+    assert next(m for m in LIB if m.name == "4130 N&T").stock == 4.77
+
+
+def test_bushing_wall_is_limited_by_its_material():
+    thin = next(m for m in LIB if m.name == "4130 N&T" and m.stock)
+    steel = next(m for m in LIB if m.name == "4340 HT 180 ksi")
+
+    def found(outer, material):
+        part = Lug(60, 30, 10, steel, bushing=outer, bushing_material=material)
+        return [n for n in problems(Project(part, part, Pin(16, steel), (LoadCase("a", 1.0),))) if "stěna" in n[0]]
+    assert found(25, thin) == [] and found(30, steel) == [] and found(30, replace(thin, stock=0.0)) == []
+    assert [n[1]["x"] for n in found(26, thin)] == [5, 5]
+
+
+def test_rows_state_the_largest_cross_section():
+    spans = {(m.name, m.form, m.stock): m.span for m in LIB}
+    assert spans["2024-T3511", "extrusion", 19.02] == "12.7–19.02 mm, ≤ 129 cm²"
+    assert spans["2024-T3511", "extrusion", 76.17] == "38.1–76.17 mm, ≤ 161 cm²"
+    assert spans["7075-T73511", "extrusion", 114.27].endswith("≤ 129 cm²") and spans["2024-T351", "bar", 25.4].endswith("≤ 232 cm²")
+    assert all("cm²" in m.span for m in LIB if m.form in ("extrusion", "hand"))

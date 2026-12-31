@@ -91,3 +91,12 @@ def test_search_never_moves_the_selection_to_another_material(app):
     dialog.select(current)
     dialog.search.setText("7075-T651")
     assert dialog.current()[0] == current
+
+
+def test_ampersand_in_a_name_is_shown(window):
+    from dataclasses import replace
+
+    from PySide6.QtWidgets import QPushButton
+    steel = next(m for m in library() if m.name == "4130 N&T" and m.stock)
+    window.session.change("m", lambda p: replace(p, lug=replace(p.lug, material=steel)))
+    assert "4130 N&&T, ≤ 4.77 mm" in [b.text() for b in window.findChildren(QPushButton)]      # && = jeden znak & v popisku

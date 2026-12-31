@@ -8,7 +8,7 @@ cases; LUGGER picks the design curves, reads them and reports a reserve factor f
 
 Python · PySide6 · python-docx.
 
-Current release: **1.0.0** · **[⬇ Download LUGGER for Windows (.exe)](https://github.com/mrSpringpeace/LUGGER/releases/latest)**
+Current release: **1.0.1** · **[⬇ Download LUGGER for Windows (.exe)](https://github.com/mrSpringpeace/LUGGER/releases/latest)**
 
 **In development.** Functions, results and the project file format may still change between versions.
 
@@ -54,7 +54,7 @@ Single-shear joints, fatigue, multiple lugs, hollow pins and titanium alloys are
 
 ## Running
 
-Download `LUGGER_v1.0.0.exe` from the [latest release](https://github.com/mrSpringpeace/LUGGER/releases/latest) and
+Download `LUGGER_v1.0.1.exe` from the [latest release](https://github.com/mrSpringpeace/LUGGER/releases/latest) and
 start it. No Python or installation is needed; the first start takes a few seconds. The file is not signed, so Windows
 may show a warning.
 
@@ -95,6 +95,14 @@ substantiation. The manual lists where the sources disagree and what the program
 
 The program always rounds RF down (example 2 is 0.699). The book reads *k_br* 0.97 in example 1; on the curve for its
 D/t the printed chart gives 1.03.
+
+The tests also cover two public sources by other authors:
+
+- the lug example in ch. 9.6 of the [USAF Stress Analysis Manual](https://engineeringlibrary.org/reference/lug-analysis-air-force-stress-manual),
+  AFFDL-TR-69-42. Pin shear agrees; shear-bearing agrees within 8 % once the USAF limit of 1.304 Fty is applied. NASA and
+  Niu have no such limit, so for low-yield alloys such as 2024-T3 the USAF ultimate strength is clearly lower
+- the lug spreadsheets AA-SM-009 by [Abbott Aerospace](https://www.abbottaerospace.com/?p=12166), whose authors digitised the
+  same NASA charts independently. The curves compared in the tests agree within 0.055 for *k_br* and 0.03 for the others
 
 ## Tests
 
