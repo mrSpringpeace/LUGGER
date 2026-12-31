@@ -4,7 +4,7 @@ from dataclasses import replace
 import pytest
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from lugger.gui import main_window
+from lugger.gui import fitting, main_window
 from lugger.gui.charts import CHARTS
 from lugger.gui.main_window import EXAMPLE_DIR, EXAMPLES
 from lugger.model.project import LoadCase
@@ -283,3 +283,22 @@ def test_look(window, app, theme, language):
     assert window.session.project.lug.width == 44 and window.act_undo.isEnabled()
     assert window.tabs.tabText(0) == {"cs": "Výkres", "en": "Drawing"}[language]
     assert not window.grab().isNull()
+
+
+def test_fitting_factor_by_joint(window, monkeypatch):
+    def pick(dialog):
+        assert not dialog.use.isEnabled()            # 1,15 patří dvěma druhům spoje
+        dialog.table.selectRow(dialog.table.rowCount() - 1)
+        dialog.accept()
+        return dialog.result()
+    monkeypatch.setattr(fitting.FittingDialog, "exec", pick)
+    window.inputs._pick_fitting()
+    assert window.session.project.fitting == 4.45
+    window.session.undo()
+    assert window.session.project.fitting == 1.15
+
+
+def test_factors_reach_the_prescribed_totals():
+    factors = {kind: factor * fitting.SAFETY for kind, factor, _ in fitting.KINDS}
+    assert factors["Závěs kormidla"] >= 6.67 and factors["Pohyblivý spoj v řízení táhly"] >= 3.33 - 1e-9
+    assert factors["Pohyblivý spoj v lanovém řízení"] >= 2.0

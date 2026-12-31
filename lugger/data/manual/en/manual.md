@@ -64,6 +64,30 @@ RF = allowable / (fitting factor · load). An RF passes when it is not below the
 A check that cannot be computed shows a dash instead of RF and the whole analysis is marked as incomplete, even when the
 other checks pass. The reason is in the notes at the bottom.
 
+## Fitting factor
+
+The fitting factor raises the load of fittings and joints, because the actual stress in them is less certain than in the
+rest of the structure. The button *By the kind of joint* under *Assessment* shows a table and takes over the chosen value.
+
+| Kind of joint | Fitting factor | Total at 1.5 |
+|---|---:|---:|
+| Proven by test, continuous riveted or welded seam | 1.00 | 1.5 |
+| Permanent: rivets, press-fitted pin | 1.15 | 1.725 |
+| Detachable without clearance: close-tolerance pin or bolt | 1.15 | 1.725 |
+| Attachment of a seat or harness | 1.33 | 1.995 |
+| With clearance, subject to pounding or vibration | 2.00 | 3 |
+| Moving, in a cable control system | 1.34 | 2.01 |
+| Moving, in a push-pull control system | 2.22 | 3.33 |
+| Control surface hinge | 4.45 | 6.675 |
+
+- The regulations do not ask whether a joint is detachable. What counts is clearance and motion.
+- The factors are not multiplied together, the highest one applies.
+- For moving joints FAR 23 relates the factor to bearing of the softest material in the joint. The program divides every RF by it, which is stricter for the lug and the pin. It does not compute ultimate bearing of the bushing; check that separately.
+- Rolling and spherical bearings are checked against the rating given by their maker.
+
+The values are from FAR 23.623, 23.625, 23.657 and 23.693 before amendment 23-64 and from the Czech rule UL 2 part I, § 303, 2019.
+FAR 23.623 gives no number for a joint with clearance, only UL 2 does. Check the regulation that applies to you.
+
 ## Method
 
 **Axial load.** Shear-bearing: `Pbru = k_br · Ftu · D · t`. Net-section tension: `Ptu = k_t · Ftu · (W − D) · t`.
@@ -98,7 +122,7 @@ The curves were read from printed charts. The reading error is usually within 0.
 - **Ftu for shear-bearing.** NASA uses the strength across the lug, the equation of Niu the strength along the axis. The program
   uses the lower one; the choice can be changed under *Assessment*.
 - **D/t below 2.** The k_br chart ends with the curve for D/t = 2, which also serves thicker lugs.
-- **7075-T73 and 7050-T74.** The legends do not list them. The program uses the curve for 7075-T6 in the same form and says so.
+- **7075-T73, 7050-T74 and 2024-T8.** The legends do not list them. The program uses the curve for 7075-T6, for 2024-T8 that for 2024-T6, and says so.
 - **Pin bending against yield.** NASA does not require it, Niu recommends it elsewhere. The check is optional and off at first;
   exceeding Fty at limit load is always reported in the notes.
 - **Steel above 1241 MPa.** There are no k_tru curves for it. The transverse strength is computed only with a curve chosen by hand.
@@ -114,7 +138,11 @@ The curves were read from printed charts. The reading error is usually within 0.
 ## Materials
 
 *Edit → Materials* opens the library. The strengths come from MIL-HDBK-5J; every row states the table and the basis (A, B
-or S). The handbook is cancelled and superseded by MMPDS; use current values for substantiation.
+or S). Clad 2024 sheet has Alclad in its name. The handbook is cancelled and superseded by MMPDS; use current values for substantiation.
+
+The names of 4130, 4140 and 4340 give the strength after heat treatment in ksi (1 ksi = 6.895 MPa); N&T is normalized and
+tempered. The thickness is the limit of through hardening, for 4340 quenched in oil. The values of heat-treated steels have
+no statistical basis; the strength of the part has to be proven by test. A pin thicker than this limit is not computed.
 
 The button *Edit a copy* creates your own material, marked with an asterisk in the list. A project stores the whole
 material, so a later change of the library does not affect it.

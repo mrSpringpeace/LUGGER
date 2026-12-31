@@ -4,7 +4,7 @@ import pytest
 
 from lugger.calc import select
 from lugger.model.material import library
-from lugger.model.project import Lug
+from lugger.model.project import LoadCase, Lug, Pin, Project, problems
 
 LIB = library()
 IN2 = 6.4516          # cm² na čtvereční palec
@@ -85,3 +85,26 @@ def test_every_library_material_gets_curves():
             assert (pair[0] is None) == (pair[1] is None)
             assert pair[0] is None or pair[0] > pair[1]
         assert replace(m) == m
+
+
+def test_2024_tempers():
+    for name, form, stock, kt, ktru in (("2024-T3 Alclad", "plate", 3, "4", "2024_thin"), ("2024-T4", "plate", 6, "4", "2024_thin"),
+                                        ("2024-T42", "plate", 25, "4", "2024_thick"), ("2024-T4", "bar", 12, "4", "2024_thick"),
+                                        ("2024-T42", "extrusion", 12, "3", "3")):
+        part = lug(pick(name, form, stock))
+        assert select.kt_curve(part) == select.Choice(kt) and select.ktru_curve(part) == select.Choice(ktru)
+    aged = lug(pick("2024-T851", "plate", 12))
+    for choice in (select.kt_curve(aged), select.ktru_curve(aged)):
+        assert choice.curve == "3" and choice.notes[0][1]["c"] == "2024-T6"
+
+
+def test_steels_are_limited_by_hardening_depth():
+    steels = {m.name: m for m in LIB if m.steel and m.span[0] == "≤"}
+    assert steels["4130 HT 180 ksi"].stock == 12.7 and steels["4340 HT 180 ksi"].stock == 63.5
+    assert "4130 HT 200 ksi" not in steels and steels["4130 HT 125 ksi"].tension("L") == 861.8
+
+    def found(material, thickness, pin):
+        part = Lug(60, 30, thickness, material, grain="ST", grain_across="ST")    # směr vláken u oceli nic neznamená
+        return [text for text, _ in problems(Project(part, part, Pin(pin, material), (LoadCase("a", 1.0),)))]
+    assert found(steels["4130 HT 180 ksi"], 12.7, 12.7) == []
+    assert len(found(steels["4130 HT 180 ksi"], 14, 12.7)) == 2 and len(found(steels["4130 HT 180 ksi"], 10, 16)) == 1

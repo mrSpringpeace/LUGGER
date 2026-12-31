@@ -8,7 +8,7 @@ from pathlib import Path
 GRAINS = ("L", "LT", "ST")
 FORMS = ("plate", "bar", "extrusion", "die", "hand", "steel")
 # Rodina určuje, podle které legendy se vybírají křivky.
-FAMILIES = ("2014-T6", "2024-T3", "2024-T4", "2024-T6", "7050-T74", "7075-T6", "7075-T73", "steel")
+FAMILIES = ("2014-T6", "2024-T3", "2024-T4", "2024-T6", "2024-T8", "7050-T74", "7075-T6", "7075-T73", "steel")
 
 
 @dataclass(frozen=True)

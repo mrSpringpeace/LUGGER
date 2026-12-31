@@ -80,3 +80,14 @@ def test_aluminium_needs_the_stock_thickness(app):
     editor.stock.setText("50.8")
     editor.accept()
     assert editor.result() and editor.material.stock == 50.8
+
+
+def test_search_never_moves_the_selection_to_another_material(app):
+    current = next(m for m in library() if m.name == "7075-T651")
+    dialog = MaterialDialog(current)
+    dialog.search.setText("4130")
+    assert dialog.shown and dialog.current() is None and not dialog.use.isEnabled()
+    dialog.search.setText("7075")
+    dialog.select(current)
+    dialog.search.setText("7075-T651")
+    assert dialog.current()[0] == current

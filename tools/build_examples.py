@@ -36,11 +36,11 @@ def main() -> None:
     base = book()
     for name, angle in (("niu_1_axial", 0.0), ("niu_2_transverse", 90.0), ("niu_3_oblique", 45.0)):
         save(folder / f"{name}.lug", replace(base, cases=(replace(base.cases[0], angle=angle),)))
-    steel = next(m for m in library() if m.steel and "180" in m.name)
+    steel = next(m for m in library() if m.name == "4340 HT 180 ksi")
     save(folder / "steel_lug.lug", Project(Lug(44.0, 24.0, 10.0, steel), Lug(44.0, 24.0, 6.0, steel), Pin(20.0, steel),
                                            (LoadCase("Stav 1", 120000.0), LoadCase("Stav 2", 60000.0, 60.0)), gap=0.2))
     plate, fork = find("7050-T7451", "plate", 50), find("7075-T7351", "plate", 25)
-    bush = next(m for m in library() if m.steel and "125" in m.name)
+    bush = next(m for m in library() if m.name == "4130 HT 125 ksi")
     save(folder / "load_cases.lug", Project(
         Lug(60.0, 32.0, 20.0, plate, bushing=24.0, bushing_material=bush),
         Lug(60.0, 32.0, 12.0, fork, bushing=24.0, bushing_material=bush), Pin(20.0, steel),

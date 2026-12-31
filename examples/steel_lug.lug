@@ -6,7 +6,7 @@
   "edge": 24.0,
   "thickness": 10.0,
   "material": {
-   "name": "4130/4140/4340 HT 180 ksi",
+   "name": "4340 HT 180 ksi",
    "family": "steel",
    "form": "steel",
    "ftu": [
@@ -21,9 +21,9 @@
    ],
    "fcy": 1192.8,
    "fsu": 744.6,
-   "stock": 0.0,
-   "span": "",
-   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+   "stock": 63.5,
+   "span": "≤ 63.5 mm",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), no statistical or specification basis"
   },
   "end": "round",
   "grain": "L",
@@ -40,7 +40,7 @@
   "edge": 24.0,
   "thickness": 6.0,
   "material": {
-   "name": "4130/4140/4340 HT 180 ksi",
+   "name": "4340 HT 180 ksi",
    "family": "steel",
    "form": "steel",
    "ftu": [
@@ -55,9 +55,9 @@
    ],
    "fcy": 1192.8,
    "fsu": 744.6,
-   "stock": 0.0,
-   "span": "",
-   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+   "stock": 63.5,
+   "span": "≤ 63.5 mm",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), no statistical or specification basis"
   },
   "end": "round",
   "grain": "L",
@@ -72,7 +72,7 @@
  "pin": {
   "diameter": 20.0,
   "material": {
-   "name": "4130/4140/4340 HT 180 ksi",
+   "name": "4340 HT 180 ksi",
    "family": "steel",
    "form": "steel",
    "ftu": [
@@ -87,9 +87,9 @@
    ],
    "fcy": 1192.8,
    "fsu": 744.6,
-   "stock": 0.0,
-   "span": "",
-   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), S-basis"
+   "stock": 63.5,
+   "span": "≤ 63.5 mm",
+   "source": "MIL-HDBK-5J, Table 2.3.1.0(g2), no statistical or specification basis"
   },
   "fb": 0.0
  },

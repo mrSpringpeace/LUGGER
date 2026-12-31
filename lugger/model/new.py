@@ -13,5 +13,5 @@ def find(name: str, form: str, stock: float = 0.0) -> Material:
 
 def new_project(case_name: str) -> Project:
     plate = find("7075-T651", "plate", 12)
-    steel = next(m for m in library() if m.steel and "180" in m.name)
+    steel = next(m for m in library() if m.name == "4340 HT 180 ksi")
     return Project(Lug(50.0, 25.0, 12.0, plate), Lug(50.0, 25.0, 7.0, plate), Pin(16.0, steel), (LoadCase(case_name, 50000.0),), gap=0.5)

@@ -64,6 +64,30 @@ RF = únosnost / (fitting factor · zatížení). Vyhovuje RF, které není men�
 Když některou kontrolu nejde spočítat, má místo RF pomlčku a celé posouzení je označené jako neúplné, i když ostatní
 kontroly vyhoví. Důvod je v poznámkách dole.
 
+## Fitting factor
+
+Fitting factor zvyšuje zatížení kování a spojů, protože skutečné napětí v nich bývá méně jisté než v běžné konstrukci.
+Tlačítko *Podle druhu spoje* v části *Posouzení* ukáže tabulku a vybranou hodnotu převezme.
+
+| Druh spoje | Fitting factor | Celkem při 1,5 |
+|---|---:|---:|
+| Ověřený zkouškou, průběžný nýtový nebo svarový šev | 1,00 | 1,5 |
+| Nerozebíratelný: nýty, zalisovaný čep | 1,15 | 1,725 |
+| Rozebíratelný bez vůle: lícovaný čep nebo šroub | 1,15 | 1,725 |
+| Připevnění sedačky a pásů | 1,33 | 1,995 |
+| S vůlí, působí na něj rázy nebo vibrace | 2,00 | 3 |
+| Pohyblivý v lanovém řízení | 1,34 | 2,01 |
+| Pohyblivý v řízení táhly | 2,22 | 3,33 |
+| Závěs kormidla | 4,45 | 6,675 |
+
+- Předpisy nerozlišují, jestli je spoj rozebíratelný. Rozhoduje vůle a pohyb.
+- Součinitele se mezi sebou nenásobí, platí nejvyšší z nich.
+- U pohyblivých spojů se součinitel podle FAR 23 vztahuje k otlačení nejměkčího materiálu v uložení. Program jím dělí všechna RF, pro oko a čep je tedy přísnější. Otlačení pouzdra na mezi pevnosti nepočítá, to ověřte zvlášť.
+- Valivá a kloubová ložiska se posuzují podle únosnosti od výrobce.
+
+Hodnoty jsou z FAR 23.623, 23.625, 23.657 a 23.693 před změnou 23-64 a z předpisu LAA ČR UL 2 části I, § 303, ve znění 2019.
+Číslo pro spoj s vůlí uvádí jen UL 2, FAR 23.623 ho nechává na posouzení. Ověřte je v předpisu, který pro vás platí.
+
 ## Metoda
 
 **Osové zatížení.** Smyk a otlačení: `Pbru = k_br · Ftu · D · t`. Tah v oslabeném průřezu: `Ptu = k_t · Ftu · (W − D) · t`.
@@ -98,7 +122,7 @@ Křivky jsou odečtené z tištěných grafů. Odchylka odečtu bývá do 0,01, 
 - **Ftu pro smyk a otlačení.** NASA bere pevnost napříč okem, Niu ve svém vzorci podél osy. Program používá nižší z obou,
   volbu jde změnit v části *Posouzení*.
 - **D/t menší než 2.** Graf k_br končí křivkou pro D/t = 2, ta platí i pro silnější oka.
-- **7075-T73 a 7050-T74.** Legendy křivek je neuvádějí. Program bere křivku pro 7075-T6 stejného polotovaru a hlásí to.
+- **7075-T73, 7050-T74 a 2024-T8.** Legendy křivek je neuvádějí. Program bere křivku pro 7075-T6, u 2024-T8 pro 2024-T6, a hlásí to.
 - **Mez kluzu čepu v ohybu.** NASA ji nepožaduje, Niu ji jinde doporučuje. Kontrola je volitelná a na začátku vypnutá;
   překročení Fty při provozním zatížení se ale vždy objeví v poznámkách.
 - **Ocel nad 1241 MPa.** Křivky k_tru pro ni nejsou. Příčná únosnost se spočte jen po ruční volbě křivky.
@@ -114,7 +138,11 @@ Křivky jsou odečtené z tištěných grafů. Odchylka odečtu bývá do 0,01, 
 ## Materiály
 
 *Úpravy → Materiály* otevře knihovnu. Pevnosti jsou z příručky MIL-HDBK-5J, u každého řádku je tabulka a základ (A, B
-nebo S). Příručka je zrušená a nahradila ji MMPDS, pro průkaz použijte platné hodnoty.
+nebo S). Plátovaný plech 2024 má v názvu Alclad. Příručka je zrušená a nahradila ji MMPDS, pro průkaz použijte platné hodnoty.
+
+Oceli 4130, 4140 a 4340 mají v názvu pevnost po zušlechtění v ksi (1 ksi = 6,895 MPa), N&T je normalizovaný a popuštěný
+stav. Tloušťka je mez, do které se ocel prokalí, u 4340 při kalení v oleji. Hodnoty zušlechtěných ocelí jsou bez statistického
+základu, pevnost dílu je potřeba doložit zkouškou. Čep silnější než tato mez program nespočítá.
 
 Vlastní materiál vznikne tlačítkem *Upravit kopii* a v seznamu má hvězdičku. Zadání si ukládá celý materiál, takže ho
 pozdější změna knihovny neovlivní.

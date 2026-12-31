@@ -72,7 +72,31 @@ EN: dict[str, str] = {
     "Úhel síly od osy vidlice. Prázdné znamená stejný jako u oka.":
         "Angle of the force from the clevis axis. Empty means the same as for the lug.",
     "Nový stav": "new load case", "Smazání stavu": "delete load case", "Vložení stavů": "paste load cases",
-    "Posouzení": "Assessment", "Fitting factor": "Fitting factor", "Každé RF je jím už vydělené.": "Every RF is already divided by it.",
+    "Posouzení": "Assessment", "Fitting factor": "Fitting factor",
+    "Zvyšuje zatížení kování a spojů, běžně 1,15. Každé RF je jím už vydělené.":
+        "Raises the load of fittings and joints, usually 1.15. Every RF is already divided by it.",
+    "Podle druhu spoje…": "By the kind of joint…", "Fitting factor podle druhu spoje": "Fitting factor by the kind of joint",
+    "Druh spoje": "Kind of joint", "Celkem při 1,5": "Total at 1.5", "Předpis": "Regulation",
+    "Spoj ověřený zkouškou, průběžný nýtový nebo svarový šev": "Joint proven by test, continuous riveted or welded seam",
+    "Nerozebíratelný spoj: nýty, zalisovaný čep": "Permanent joint: rivets, press-fitted pin",
+    "Rozebíratelný spoj bez vůle: lícovaný čep nebo šroub": "Detachable joint without clearance: close-tolerance pin or bolt",
+    "Připevnění sedačky a pásů": "Attachment of a seat or harness",
+    "Spoj s vůlí, na který působí rázy nebo vibrace": "Joint with clearance subject to pounding or vibration",
+    "Pohyblivý spoj v lanovém řízení": "Moving joint in a cable control system",
+    "Pohyblivý spoj v řízení táhly": "Moving joint in a push-pull control system", "Závěs kormidla": "Control surface hinge",
+    "Předpisy nerozlišují, jestli je spoj rozebíratelný. Rozhoduje, jestli má vůli a jestli se v něm něco pohybuje.":
+        "The regulations do not ask whether a joint is detachable. What counts is clearance and motion.",
+    "Součinitele se mezi sebou nenásobí, platí nejvyšší z nich. Celkem je součin se součinitelem bezpečnosti 1,5.":
+        "The factors are not multiplied together, the highest one applies. Total is the product with the safety factor 1.5.",
+    "U pohyblivých spojů se součinitel vztahuje k otlačení nejměkčího materiálu v uložení. Program jím dělí všechna RF, "
+    "pro oko a čep je tedy přísnější. Otlačení pouzdra na mezi pevnosti nepočítá, to ověřte zvlášť.":
+        "For moving joints the factor refers to bearing of the softest material in the joint. The program divides every RF by it, "
+        "which is stricter for the lug and the pin. It does not compute ultimate bearing of the bushing; check that separately.",
+    "Valivá a kloubová ložiska se posuzují podle únosnosti od výrobce.":
+        "Rolling and spherical bearings are checked against the rating given by their maker.",
+    "Hodnoty jsou z FAR 23 před změnou 23-64 a z UL 2 části I ve znění 2019. Ověřte je v předpisu, který pro vás platí.":
+        "The values are from FAR 23 before amendment 23-64 and from the Czech rule UL 2 part I, 2019. "
+        "Check the regulation that applies to you.",
     "Početní / provozní zatížení": "Ultimate / limit load", "Požadované RF": "Required RF",
     "Ftu pro smyk a otlačení": "Ftu for shear-bearing", "nižší z obou směrů": "lower of both directions",
     "napříč okem (NASA)": "across the lug (NASA)", "podél osy oka (Niu)": "along the lug (Niu)",
@@ -132,6 +156,8 @@ EN: dict[str, str] = {
     "Výpočet pouzdra": "Bushing calculation",
     # chyby v zadání
     "Průměr čepu musí být větší než nula.": "The pin diameter must be greater than zero.",
+    "Čep {x:g} mm: hodnoty materiálu {m} platí nejvýš do {s:.1f} mm. Vyberte jiný materiál.":
+        "Pin {x:g} mm: the values of {m} hold up to {s:.1f} mm only. Choose another material.",
     "Mezera nesmí být záporná.": "The gap must not be negative.",
     "Fitting factor musí být aspoň 1.": "The fitting factor must be at least 1.",
     "Součinitel bezpečnosti musí být aspoň 1.": "The safety factor must be at least 1.",
@@ -168,8 +194,8 @@ EN: dict[str, str] = {
     "k_tru leží pod křivkou konzoly: samostatný výpočet konzoly může dát vyšší únosnost.":
         "k_tru lies below the cantilever curve: a separate cantilever analysis may give a higher strength.",
     "{m}: chybí {what} ve směru {g}.": "{m}: {what} is missing for direction {g}.",
-    "{m}: legenda křivek ho neuvádí, použita křivka pro 7075-T6 stejného polotovaru.":
-        "{m} is not in the legend of the curves, the curve for 7075-T6 in the same form is used.",
+    "{m}: legenda křivek ho neuvádí, použita křivka pro {c} stejného polotovaru.":
+        "{m} is not in the legend of the curves, the curve for {c} in the same form is used.",
     "{m}: legenda křivek tento polotovar neuvádí, použita křivka podobného materiálu.":
         "{m}: this product form is not in the legend of the curves, the curve of a similar material is used.",
     "Pro ruční výkovek zadejte průřez výkovku, podle něj se volí křivka.":

@@ -71,6 +71,9 @@ def problems(project: Project) -> list[Note]:
 
     d = project.pin.diameter
     need(d > 0, "Průměr čepu musí být větší než nula.")
+    stock = project.pin.material.stock
+    need(not stock or d <= stock + 0.05, "Čep {x:g} mm: hodnoty materiálu {m} platí nejvýš do {s:.1f} mm. Vyberte jiný materiál.",
+         x=d, m=project.pin.material.name, s=stock)
     need(project.gap >= 0, "Mezera nesmí být záporná.")
     need(project.fitting >= 1, "Fitting factor musí být aspoň 1.")
     need(project.safety >= 1, "Součinitel bezpečnosti musí být aspoň 1.")
@@ -90,7 +93,9 @@ def problems(project: Project) -> list[Note]:
              "{part}: materiál {m} nemá zadanou tloušťku polotovaru, podle ní se volí křivky.",
              m=lug.material.name, **part)
         if lug.material.stock:                       # rozměr oka ve směru tloušťky polotovaru
-            size = lug.edge + hole / 2 if lug.grain == "ST" else lug.width if lug.grain_across == "ST" else lug.thickness
+            size = lug.thickness
+            if not lug.material.steel:
+                size = lug.edge + hole / 2 if lug.grain == "ST" else lug.width if lug.grain_across == "ST" else size
             need(size <= lug.material.stock + 0.05, "{part}: rozměr {x:g} mm se nevejde do polotovaru {m} (nejvýš {s:.1f} mm). "
                  "Vyberte materiál pro tlustší polotovar.", x=size, m=lug.material.name, s=lug.material.stock, **part)
         need(lug.material.steel or lug.grain != lug.grain_across, "{part}: směry vláken podél a napříč musí být různé.", **part)

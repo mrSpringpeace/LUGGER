@@ -32,6 +32,7 @@ from ..labels import curve_name
 from ..model.material import GRAINS, Material
 from ..model.project import LoadCase, Lug, Project
 from .fields import CommitField, force_from, number_from, number_text
+from .fitting import FittingDialog
 from .materials import MaterialDialog
 from .session import Session
 
@@ -496,7 +497,10 @@ class InputPanel(QScrollArea):
 
         rules = Section(tr("Posouzení"))
         rules.add(tr("Fitting factor"), form.number(tr("fitting factor"), lambda p: p.fitting, put("fitting")), tip=tr(
-            "Každé RF je jím už vydělené."))
+            "Zvyšuje zatížení kování a spojů, běžně 1,15. Každé RF je jím už vydělené."))
+        kinds = QPushButton(tr("Podle druhu spoje…"))
+        kinds.clicked.connect(lambda _=False: self._pick_fitting())
+        rules.add_wide(kinds)
         rules.add(tr("Početní / provozní zatížení"), form.number(tr("součinitel bezpečnosti"), lambda p: p.safety, put("safety")))
         rules.add(tr("Požadované RF"), form.number(tr("požadované RF"), lambda p: p.required, put("required")))
         rules.add(tr("Ftu pro smyk a otlačení"), form.choice(tr("směr Ftu"), lambda p: p.bearing, put("bearing"), lambda _p: [
@@ -513,6 +517,11 @@ class InputPanel(QScrollArea):
     def refresh(self) -> None:
         self.form.refresh()
         self.cases.refresh()
+
+    def _pick_fitting(self) -> None:
+        dialog = FittingDialog(self.session.project.fitting, self.window())
+        if dialog.exec() and dialog.chosen:
+            self.session.change(tr("fitting factor"), lambda p: replace(p, fitting=dialog.chosen))
 
     def _revert(self) -> None:
         for field in self.findChildren(CommitField):

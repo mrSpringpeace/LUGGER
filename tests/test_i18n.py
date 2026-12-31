@@ -4,13 +4,13 @@ import re
 from pathlib import Path
 
 from lugger import i18n, labels
-from lugger.gui import charts, main_window, materials, report
+from lugger.gui import charts, fitting, main_window, materials, report
 
 ROOT = Path(i18n.__file__).parent
 
 
 def texts():
-    found = {*labels.source_texts(), *charts.source_texts(), *main_window.source_texts(), *report.SOURCES,
+    found = {*labels.source_texts(), *charts.source_texts(), *main_window.source_texts(), *report.SOURCES, *fitting.source_texts(),
              *materials.MaterialDialog.HEAD}
 
     def take(node):

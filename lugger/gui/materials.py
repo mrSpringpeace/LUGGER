@@ -187,8 +187,6 @@ class MaterialDialog(QDialog):
             self.form.addItem(tr(FORMS[key]), key)
         if steel_first:
             self.form.setCurrentIndex(self.form.findData("steel"))
-        elif current:
-            self.form.setCurrentIndex(self.form.findData(current.form))
         self.browse = browse                         # jen prohlížení a úpravy vlastních
         self.form.currentIndexChanged.connect(self.fill)
         self.table = QTableWidget(0, len(self.HEAD))
@@ -233,6 +231,7 @@ class MaterialDialog(QDialog):
     def fill(self) -> None:
         words = self.search.text().lower().split()
         form = self.form.currentData()
+        now = self.current()
         self.shown = []
         for material, own in [*((m, True) for m in self.own), *((m, False) for m in self.base)]:
             text = f"{material.name} {material.span} {tr(FORMS[material.form])} {material.source}".lower()
@@ -249,11 +248,13 @@ class MaterialDialog(QDialog):
                 if own and column == 0:
                     item.setToolTip(tr("Vlastní materiál"))
                 self.table.setItem(row, column, item)
+        self.table.clearSelection()                  # jinak by zůstal označený řádek, na kterém je teď jiný materiál
+        self.select(now[0] if now else None)
         self._selection()
 
     def current(self) -> tuple[Material, bool] | None:
         rows = self.table.selectionModel().selectedRows() if self.table.selectionModel() else []
-        return self.shown[rows[0].row()] if rows else None
+        return self.shown[rows[0].row()] if rows and rows[0].row() < len(self.shown) else None
 
     def select(self, material: Material | None) -> None:
         for row, (m, _own) in enumerate(self.shown):

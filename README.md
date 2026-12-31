@@ -3,13 +3,21 @@
   LUGGER
 </h1>
 
-**Desktop application for the static strength of double-shear lugs.** Enter the lug, the clevis, the pin and the load cases;
-LUGGER picks the design curves, reads them and reports a reserve factor for every failure mode.
+**Desktop application for the static strength of double-shear lugs.** Enter the lug, the clevis, the pin and the load
+cases; LUGGER picks the design curves, reads them and reports a reserve factor for every failure mode.
 
-Python · PySide6. Companion of [BEAMER](https://github.com/mrSpringpeace/BEAMER),
-[SECTIONER](https://github.com/mrSpringpeace/SECTIONER) and [JOINTBUTION](https://github.com/mrSpringpeace/JOINTBUTION).
+Python · PySide6 · python-docx.
 
-![LUGGER – input, dimensioned drawing with the failure lines and the results](docs/images/window.png)
+Current version: **1.0.0**. There is no Windows executable yet, see [Running from source](#running-from-source).
+
+[![tests](https://github.com/mrSpringpeace/LUGGER/actions/workflows/tests.yml/badge.svg)](https://github.com/mrSpringpeace/LUGGER/actions/workflows/tests.yml)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/qHYEwrkfWm)
+
+> ⚠️ This repository is **read-only**. Issues are welcome, but external pull requests are not accepted at this time.
+>
+> 💬 Questions, feedback or ideas? Join the [Discord server](https://discord.gg/qHYEwrkfWm), shared with
+> [BEAMER](https://github.com/mrSpringpeace/BEAMER), [SECTIONER](https://github.com/mrSpringpeace/SECTIONER) and
+> [JOINTBUTION](https://github.com/mrSpringpeace/JOINTBUTION).
 
 > ### ⚠️ Disclaimer
 >
@@ -17,19 +25,28 @@ Python · PySide6. Companion of [BEAMER](https://github.com/mrSpringpeace/BEAMER
 > [LICENSE](LICENSE)). Results may contain errors. **Always verify any result with an independent method** before using
 > it in design, analysis or certification.
 
+---
+
 ## Features
 
-- **Failure modes** — shear-bearing, net-section tension and yield of the lug and of each clevis arm, transverse and oblique
-  load, bushing yield, pin shear and pin bending with the bearing distribution taken into account.
-- **RF with a fitting factor** — every reserve factor includes the fitting factor; the required RF is adjustable.
-- **Curves you can check** — each chart is shown with the reading marked. The curve follows from the alloy, the product form,
-  the thickness and the grain direction, and can be overridden.
-- **Honest about limits** — nothing is extrapolated upwards beyond a chart. Every substitution is listed in the notes, and
-  a check that cannot be computed makes the analysis incomplete instead of passing.
-- **Materials** — 100 entries for aluminium alloys and steels from MIL-HDBK-5J with the table they come from, plus your own.
+- **Failure modes** — shear-bearing, net-section tension and yield of the lug and of each clevis arm, transverse and
+  oblique load, bushing yield, pin shear and pin bending with the bearing distribution taken into account.
+- **Reserve factors** — every RF includes the fitting factor and names the governing check. The required RF is
+  adjustable.
+- **Fitting factor by the kind of joint** — a table for fixed, detachable and moving joints, with the regulations the
+  values come from.
+- **Curves you can check** — each chart is shown with the reading marked. The curve follows from the alloy, the product
+  form, the thickness and the grain direction, and can be overridden.
+- **Materials** — 144 entries for aluminium alloys (2014, 2024, 7050, 7075) and steels (4130, 4140, 4340) from
+  MIL-HDBK-5J with the table they come from, plus your own.
 - **Load cases** — limit or ultimate, pasted from Excel, with separate angles for the lug and the clevis.
+- **Honest about limits** — nothing is extrapolated upwards beyond a chart. Every substitution is listed in the notes,
+  and a check that cannot be computed makes the analysis incomplete instead of passing.
 - **Report** — PDF, Word or HTML with the drawing, all checks, intermediate results and curve readings.
+- **Project files** — saved as `.lug`, a readable JSON text.
 - **English and Czech** user interface, light, grey and dark theme.
+
+Single-shear joints, fatigue, multiple lugs, hollow pins and titanium alloys are not covered.
 
 ## Running from source
 
@@ -41,15 +58,23 @@ py -3 -m venv .venv
 LUGGER.bat
 ```
 
-[BUILD_EXECUTABLE.md](BUILD_EXECUTABLE.md) describes how to build the `.exe`. The manual is inside the program under `F1`, in
-[English](lugger/data/manual/en/manual.md) and in [Czech](lugger/data/manual/cs/manual.md).
+[BUILD_EXECUTABLE.md](BUILD_EXECUTABLE.md) describes how to build the `.exe`.
 
-## Method and sources
+## Documentation
 
-The method of Melcon and Hoblit as given in M. C. Y. Niu, *Airframe Stress Analysis and Sizing*, ch. 9.8, and in
-[NASA TM X-73305](https://ntrs.nasa.gov/citations/19760071125), Sec. B2. Material strengths come from MIL-HDBK-5J, which is
-cancelled and superseded by MMPDS; use current values for substantiation. The manual lists where the sources disagree and
-what the program does about it.
+The manual is inside the program under `F1`, in [English](lugger/data/manual/en/manual.md) and in
+[Czech](lugger/data/manual/cs/manual.md). *File → Examples* opens three worked examples from Niu, a steel lug without
+bushings and a joint with several load cases.
+
+## How it works
+
+The method is that of Melcon and Hoblit as given in M. C. Y. Niu, *Airframe Stress Analysis and Sizing*, ch. 9.8, and in
+[NASA TM X-73305](https://ntrs.nasa.gov/citations/19760071125), Sec. B2. Coefficients for shear-bearing, net-section
+tension and transverse load are read from digitised design curves; an oblique load combines the axial and the transverse
+strength by an interaction equation. The clevis arms are checked in the same way, each with half of the load.
+
+Material strengths come from MIL-HDBK-5J, which is cancelled and superseded by MMPDS; use current values for
+substantiation. The manual lists where the sources disagree and what the program does about it.
 
 | Worked example in Niu, ch. 9.8 | Book | LUGGER |
 |---|---:|---:|
@@ -58,7 +83,8 @@ what the program does about it.
 | 2, transverse: RF of the lug | 0.71 | 0.69 |
 | 3, oblique: RF of the lug | 0.83 | 0.83 |
 
-The program always rounds RF down (example 2 is 0.699). The book reads *k_br* 0.97 in example 1; on the curve for its D/t the printed chart gives 1.03.
+The program always rounds RF down (example 2 is 0.699). The book reads *k_br* 0.97 in example 1; on the curve for its
+D/t the printed chart gives 1.03.
 
 ## Tests
 
