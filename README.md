@@ -8,7 +8,9 @@ cases; LUGGER picks the design curves, reads them and reports a reserve factor f
 
 Python · PySide6 · python-docx.
 
-Current version: **1.0.0**. There is no Windows executable yet, see [Running from source](#running-from-source).
+Current release: **1.0.0** · **[⬇ Download LUGGER for Windows (.exe)](https://github.com/mrSpringpeace/LUGGER/releases/latest)**
+
+**In development.** Functions, results and the project file format may still change between versions.
 
 [![tests](https://github.com/mrSpringpeace/LUGGER/actions/workflows/tests.yml/badge.svg)](https://github.com/mrSpringpeace/LUGGER/actions/workflows/tests.yml)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/qHYEwrkfWm)
@@ -18,6 +20,8 @@ Current version: **1.0.0**. There is no Windows executable yet, see [Running fro
 > 💬 Questions, feedback or ideas? Join the [Discord server](https://discord.gg/qHYEwrkfWm), shared with
 > [BEAMER](https://github.com/mrSpringpeace/BEAMER), [SECTIONER](https://github.com/mrSpringpeace/SECTIONER) and
 > [JOINTBUTION](https://github.com/mrSpringpeace/JOINTBUTION).
+
+![LUGGER – a lug with four load cases: the dimensions and materials, the drawing with the load and the results](docs/images/window.png)
 
 > ### ⚠️ Disclaimer
 >
@@ -47,6 +51,12 @@ Current version: **1.0.0**. There is no Windows executable yet, see [Running fro
 - **English and Czech** user interface, light, grey and dark theme.
 
 Single-shear joints, fatigue, multiple lugs, hollow pins and titanium alloys are not covered.
+
+## Running
+
+Download `LUGGER_v1.0.0.exe` from the [latest release](https://github.com/mrSpringpeace/LUGGER/releases/latest) and
+start it. No Python or installation is needed; the first start takes a few seconds. The file is not signed, so Windows
+may show a warning.
 
 ## Running from source
 
