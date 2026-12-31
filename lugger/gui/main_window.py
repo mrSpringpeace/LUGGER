@@ -123,7 +123,7 @@ class MainWindow(QMainWindow):
             self.split.addWidget(w)
         self.split.setStretchFactor(1, 1)
         self.split.setCollapsible(1, False)
-        self.split.setSizes([370, 660, 390])
+        self.split.setSizes([410, 620, 390])
         state = self.settings.raw("split")
         if state:
             self.split.restoreState(state)

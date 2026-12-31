@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from ..calc import curves
 from ..calc.lug import Strength
@@ -14,6 +14,7 @@ from ..i18n import tr
 from ..labels import curve_name
 from ..model.project import Lug
 from .drawing import _font
+from .fields import ChoiceBox
 from .session import Session
 
 CHARTS = {"kbr": "k_br: smyk a otlačení", "kt": "k_t: tah v oslabeném průřezu", "C": "C: mez kluzu oka",
@@ -182,7 +183,7 @@ class ChartView(QWidget):
     def __init__(self, session: Session, colors: dict):
         super().__init__()
         self.canvas = ChartCanvas(session, colors)
-        self.chart, self.member = QComboBox(), QComboBox()
+        self.chart, self.member = ChoiceBox(), ChoiceBox()
         for key, label in CHARTS.items():
             self.chart.addItem(tr(label), key)
         for key, label in (("lug", tr("Vnitřní oko")), ("clevis", tr("Rameno vidlice"))):

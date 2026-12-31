@@ -2,7 +2,9 @@
 from dataclasses import replace
 
 import pytest
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtCore import QPoint, QPointF, Qt
+from PySide6.QtGui import QWheelEvent
+from PySide6.QtWidgets import QApplication, QComboBox, QLabel, QMessageBox
 
 from lugger.gui import fitting, main_window
 from lugger.gui.charts import CHARTS
@@ -296,6 +298,36 @@ def test_fitting_factor_by_joint(window, monkeypatch):
     assert window.session.project.fitting == 4.45
     window.session.undo()
     assert window.session.project.fitting == 1.15
+
+
+def test_wheel_keeps_every_choice(window, app):
+    before = window.session.project
+    boxes = [b for b in window.findChildren(QComboBox) if b.count() > 1]
+    assert len(boxes) > 8
+    for box in boxes:
+        box.setFocus()
+        for turn in (-120, 120):
+            chosen, middle = box.currentIndex(), box.rect().center()
+            wheel = QWheelEvent(QPointF(middle), QPointF(box.mapToGlobal(middle)), QPoint(), QPoint(0, turn),
+                                Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier, Qt.ScrollPhase.NoScrollPhase, False)
+            app.sendEvent(box, wheel)
+            assert box.currentIndex() == chosen
+            assert not wheel.isAccepted()            # nepřijatou událost dostane panel pod ním a posune se
+    assert window.session.project == before
+
+
+def test_units_stand_next_to_the_names(window):
+    texts = {label.text() for label in window.inputs.findChildren(QLabel)}
+    assert {"Šířka W [mm]", "Průřez výkovku [cm²]", "Dovolené ohybové napětí Fb [MPa]"} <= texts
+    assert not texts & {"mm", "cm²", "MPa"}
+
+
+def test_long_material_name_does_not_push_fields_out(window, app):
+    before = window.inputs.widget().minimumSizeHint().width()
+    window.session.change("", lambda p: replace(p, lug=replace(p.lug, material=replace(p.lug.material, name="x" * 200))))
+    app.processEvents()
+    assert "x" * 200 in window.inputs.lug.material.toolTip()
+    assert window.inputs.widget().minimumSizeHint().width() == before
 
 
 def test_factors_reach_the_prescribed_totals():

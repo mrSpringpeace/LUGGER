@@ -31,7 +31,7 @@ from ..i18n import tr
 from ..labels import curve_name
 from ..model.material import GRAINS, Material
 from ..model.project import LoadCase, Lug, Project
-from .fields import CommitField, force_from, number_from, number_text
+from .fields import ChoiceBox, CommitField, force_from, number_from, number_text
 from .fitting import FittingDialog
 from .materials import MaterialDialog
 from .session import Session
@@ -41,7 +41,7 @@ Put = Callable[[Project, object], Project]
 
 
 class Section(QWidget):
-    """Sbalitelná část panelu s mřížkou popisek – pole – jednotka."""
+    """Sbalitelná část panelu s mřížkou popisek [jednotka] – pole."""
 
     def __init__(self, title: str, open_: bool = True):
         super().__init__()
@@ -69,23 +69,16 @@ class Section(QWidget):
     def add(self, label: str, widget: QWidget, unit: str = "", tip: str = "") -> list[QWidget]:
         """Přidá řádek a vrátí jeho prvky, aby se dal skrýt."""
         row = self.grid.rowCount()
-        text = QLabel(label)
+        text = QLabel(f"{label} [{unit}]" if unit else label)
         text.setToolTip(tip)
         if tip:
             widget.setToolTip(tip)
         self.grid.addWidget(text, row, 0)
-        parts = [text, widget]
-        if unit:
-            self.grid.addWidget(widget, row, 1)
-            mark = QLabel(unit, objectName="value")
-            self.grid.addWidget(mark, row, 2)
-            parts.append(mark)
-        else:
-            self.grid.addWidget(widget, row, 1, 1, 2)
-        return parts
+        self.grid.addWidget(widget, row, 1)
+        return [text, widget]
 
     def add_wide(self, widget: QWidget) -> list[QWidget]:
-        self.grid.addWidget(widget, self.grid.rowCount(), 0, 1, 3)
+        self.grid.addWidget(widget, self.grid.rowCount(), 0, 1, 2)
         return [widget]
 
 
@@ -119,7 +112,7 @@ class Form:
         return field
 
     def choice(self, label: str, get: Get, put: Put, options: Callable[[Project], list[tuple[str, object]]]) -> QComboBox:
-        box = QComboBox()
+        box = ChoiceBox()
         box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         box.setMinimumContentsLength(8)
         box.activated.connect(lambda _i: self.session.change(label, lambda p: put(p, box.currentData())))
@@ -143,6 +136,7 @@ class Form:
     def material(self, label: str, get: Get, put: Put, steel_first: bool = False) -> QPushButton:
         button = QPushButton()
         button.setStyleSheet("text-align: left;")
+        button.setMinimumWidth(80)                   # dlouhý název se ořízne, místo aby roztáhl panel přes okraj
 
         def pick() -> None:
             now: Material | None = get(self.session.project)  # type: ignore[assignment]
@@ -153,7 +147,7 @@ class Form:
         def update(project: Project) -> None:
             material: Material | None = get(project)  # type: ignore[assignment]
             button.setText(material.title if material else tr("Vyberte…"))
-            button.setToolTip(material.source if material else "")
+            button.setToolTip(f"{material.title}\n{material.source}" if material else "")
         button.clicked.connect(lambda _=False: pick())
         self.updates.append(update)
         return button
@@ -442,7 +436,7 @@ class InputPanel(QScrollArea):
         self.form = form = Form(session)
         self.setWidgetResizable(True)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setMinimumWidth(330)
+        self.setMinimumWidth(350)
         inner = QWidget()
         box = QVBoxLayout(inner)
         box.setContentsMargins(6, 4, 6, 8)

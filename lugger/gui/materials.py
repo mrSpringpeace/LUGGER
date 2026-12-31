@@ -9,7 +9,6 @@ from dataclasses import asdict
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
-    QComboBox,
     QDialog,
     QDialogButtonBox,
     QFormLayout,
@@ -30,7 +29,7 @@ from ..i18n import tr
 from ..labels import FORMS
 from ..model.material import FAMILIES, GRAINS, Material, library, material_from
 from ..model.material import FORMS as FORM_KEYS
-from .fields import mark_invalid, number_from, number_text
+from .fields import ChoiceBox, mark_invalid, number_from, number_text
 from .settings import materials_file
 
 
@@ -71,7 +70,7 @@ class MaterialEditor(QDialog):
         form = QFormLayout()
         self.name = QLineEdit(material.name)
         self.span = QLineEdit(material.span)
-        self.family, self.form = QComboBox(), QComboBox()
+        self.family, self.form = ChoiceBox(), ChoiceBox()
         for key in FAMILIES:
             self.family.addItem(tr("ocel") if key == "steel" else key, key)
         for key in FORM_KEYS:
@@ -181,7 +180,7 @@ class MaterialDialog(QDialog):
         self.shown: list[tuple[Material, bool]] = []
         self.search = QLineEdit(placeholderText=tr("Hledat, například 7075 nebo výkovek"), clearButtonEnabled=True)
         self.search.textChanged.connect(self.fill)
-        self.form = QComboBox()
+        self.form = ChoiceBox()
         self.form.addItem(tr("všechny polotovary"), "")
         for key in FORM_KEYS:
             self.form.addItem(tr(FORMS[key]), key)

@@ -5,8 +5,8 @@ import re
 from collections.abc import Callable
 
 from PySide6.QtCore import QEvent, Qt
-from PySide6.QtGui import QKeyEvent, QKeySequence
-from PySide6.QtWidgets import QLineEdit, QWidget
+from PySide6.QtGui import QKeyEvent, QKeySequence, QWheelEvent
+from PySide6.QtWidgets import QComboBox, QLineEdit, QWidget
 
 
 def mark_invalid(field: QWidget, message: str | None) -> None:
@@ -92,6 +92,13 @@ class CommitField(QLineEdit):
             self.selectAll()
             return
         super().keyPressEvent(e)
+
+
+class ChoiceBox(QComboBox):
+    """Výběr, který kolečko myši nepřepne. Událost propadne dál, takže se panel pod kurzorem posouvá."""
+
+    def wheelEvent(self, e: QWheelEvent) -> None:
+        e.ignore()
 
 
 def number_from(text: str) -> float:
